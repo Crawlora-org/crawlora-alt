@@ -1,0 +1,1870 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "alt.AssetResult": {
+      "properties": {
+        "asset_id": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "population": {
+          "items": {
+            "$ref": "#/definitions/alt.CardPop"
+          },
+          "type": "array"
+        },
+        "print_run": {
+          "type": "integer"
+        },
+        "recent_sales": {
+          "items": {
+            "$ref": "#/definitions/alt.RecentSale"
+          },
+          "type": "array"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "variety": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.AuctionsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the Typesense result the typed response does not model:\n`out_of`, `search_time_ms`, `request_params`, `facet_counts`, `search_cutoff` and any other\nkey. The rows carry their own extras.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/alt.Listing"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.CardPop": {
+      "properties": {
+        "grade": {
+          "type": "string"
+        },
+        "grading_company": {
+          "type": "string"
+        },
+        "population": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.CardSearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the Typesense result the typed response does not model:\n`out_of`, `search_time_ms`, `request_params`, `facet_counts`, `search_cutoff` and any other\nkey. The rows carry their own extras.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/alt.CardSearchResult"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.CardSearchResult": {
+      "properties": {
+        "asset_id": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "external_transaction_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every member of the Typesense hit the typed row does not model: the document's\nremaining attributes under `document` (including the duplicate fields such as `priceCents`\nand `yearStr`, further images and every other index attribute) and the hit's own members\nunder `hit` (`highlight`, `highlights`, `text_match`, `text_match_info`, vector distance).",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pop": {
+          "type": "integer"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "variety": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.CategoriesResponse": {
+      "properties": {
+        "auction_house": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grading_company": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "listing_type": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "alt.Image": {
+      "properties": {
+        "position": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.Listing": {
+      "properties": {
+        "alt_value": {
+          "type": "number"
+        },
+        "asset_id": {
+          "type": "string"
+        },
+        "auction_house": {
+          "type": "string"
+        },
+        "auction_name": {
+          "type": "string"
+        },
+        "autograph": {
+          "type": "string"
+        },
+        "badges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "bid_count": {
+          "type": "integer"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "integer"
+        },
+        "expires_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the Typesense hit the typed row does not model: the document's\nremaining attributes under `document` (including the duplicate fields such as `priceCents`\nand `yearStr`, further images and every other index attribute) and the hit's own members\nunder `hit` (`highlight`, `highlights`, `text_match`, `text_match_info`, vector distance).",
+          "type": "object"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "grading_company": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/alt.Image"
+          },
+          "type": "array"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "listing_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pop": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "print_run": {
+          "type": "integer"
+        },
+        "serial": {
+          "type": "integer"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "variety": {
+          "type": "string"
+        },
+        "view_count": {
+          "type": "integer"
+        },
+        "watch_count": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.ListingResult": {
+      "properties": {
+        "alt_value": {
+          "description": "AltValue is Alt's own estimated market value, only present for\nnative listings.",
+          "type": "number"
+        },
+        "auction_ends_at": {
+          "type": "string"
+        },
+        "auction_house": {
+          "type": "string"
+        },
+        "autograph": {
+          "type": "string"
+        },
+        "badges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "bid_count": {
+          "type": "integer"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "cert_number": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "current_bid": {
+          "description": "CurrentBid and BidCount are only present for external auction\nlistings -- Alt's own native auctions do not expose live bid state\nthrough this endpoint.",
+          "type": "number"
+        },
+        "description": {
+          "type": "string"
+        },
+        "expires_at": {
+          "description": "ExpiresAt is only present for native listings; AuctionEndsAt is only\npresent for external auction listings.",
+          "type": "string"
+        },
+        "external_url": {
+          "description": "ExternalURL is the click-through link back to the original listing\non its source site -- only present for external listings.",
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "grading_company": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/alt.Image"
+          },
+          "type": "array"
+        },
+        "list_price": {
+          "description": "ListPrice is Alt's own asking/list price (native) or the source\nsite's Buy It Now price (external, when the listing has one).",
+          "type": "number"
+        },
+        "listing_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "print_run": {
+          "type": "integer"
+        },
+        "qualifier": {
+          "type": "string"
+        },
+        "serial": {
+          "type": "integer"
+        },
+        "state": {
+          "description": "State is only present for Alt's own native listings (e.g. ACTIVE).",
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "variety": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.MarketTrendCategory": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "current_index_value": {
+          "type": "number"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "monthly_change": {
+          "type": "number"
+        },
+        "ninety_day_change": {
+          "type": "number"
+        },
+        "ninety_day_index_change": {
+          "type": "number"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "weekly_change": {
+          "type": "number"
+        },
+        "weekly_index_change": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "alt.MarketTrendSubject": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "current_index_value": {
+          "type": "number"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "monthly_change": {
+          "type": "number"
+        },
+        "ninety_day_change": {
+          "type": "number"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "weekly_change": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "alt.MarketTrendsResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/alt.MarketTrendCategory"
+          },
+          "type": "array"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.RecentSale": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "alt.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the Typesense result the typed response does not model:\n`out_of`, `search_time_ms`, `request_params`, `facet_counts`, `search_cutoff` and any other\nkey. The rows carry their own extras.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/alt.Listing"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.SoldListing": {
+      "properties": {
+        "added_at": {
+          "description": "AddedAt is when Alt added the sale to its index (UTC, RFC 3339). It is\nlater than sold_date, typically by about a day and sometimes by several,\nand it is the field added_from/added_to and the added_* sorts act on.",
+          "example": "2026-11-04T07:00:45Z",
+          "type": "string"
+        },
+        "asset_id": {
+          "type": "string"
+        },
+        "auction_house": {
+          "type": "string"
+        },
+        "auction_type": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the Typesense hit the typed row does not model: the document's\nremaining attributes under `document` (including the duplicate fields such as `priceCents`\nand `yearStr`, further images and every other index attribute) and the hit's own members\nunder `hit` (`highlight`, `highlights`, `text_match`, `text_match_info`, vector distance).",
+          "type": "object"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "grading_company": {
+          "type": "string"
+        },
+        "has_print_run": {
+          "type": "boolean"
+        },
+        "has_serial": {
+          "description": "HasSerial, HasPrintRun and RookieYearCard are Alt's own card flags and\nare omitted when false. They match the has_serial, has_print_run and\nrookie_year_card filters.",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/alt.Image"
+          },
+          "type": "array"
+        },
+        "listing_id": {
+          "description": "ListingID is the id of the Alt listing this sale closed, only present\nfor a sale on Alt itself (auction_house Alt). Pass it as id, together\nwith listing_type, to alt-listing to get the item's certificate\nnumber. A sale aggregated from another auction house carries url\ninstead.",
+          "type": "string"
+        },
+        "listing_type": {
+          "description": "ListingType is AUCTION or FIXED_PRICE for a sale on Alt itself, and\nEXTERNAL_AUCTION or EXTERNAL_FIXED_PRICE for a sale aggregated from\nanother auction house.",
+          "enum": [
+            "AUCTION",
+            "FIXED_PRICE",
+            "EXTERNAL_AUCTION",
+            "EXTERNAL_FIXED_PRICE"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "payment_state": {
+          "description": "PaymentState is Alt's own payment status for the sale, passed through\nas Alt reports it (COMPLETED and NOT_STARTED observed). Only present\nfor a sale on Alt itself.",
+          "example": "COMPLETED",
+          "type": "string"
+        },
+        "pop": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "rookie_year_card": {
+          "type": "boolean"
+        },
+        "sold_date": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the source site's own link for an aggregated sale, or the\nitem's alt.xyz page for a sale on Alt itself.",
+          "type": "string"
+        },
+        "variety": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.SoldListingsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the Typesense result the typed response does not model:\n`out_of`, `search_time_ms`, `request_params`, `facet_counts`, `search_cutoff` and any other\nkey. The rows carry their own extras.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/alt.SoldListing"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "alt.TopMoversResponse": {
+      "properties": {
+        "subjects": {
+          "items": {
+            "$ref": "#/definitions/alt.MarketTrendSubject"
+          },
+          "type": "array"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.assetResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.AssetResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.auctionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.AuctionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.cardSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.CardSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.ListingResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.marketTrendsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.MarketTrendsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.soldListingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.SoldListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "alt.topMoversResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/alt.TopMoversResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/alt/asset": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one card design's identity, full population report (across every grading company and grade Alt tracks), and a recent raw sales feed -- the \"is this card actually rare, and what does it sell for\" data for a specific card design, independent of any single listing. asset_id comes from a prior alt-search/alt-sold-listings/alt-card-search result's asset_id field. recent_sales has no per-transaction grade breakdown -- Alt does not expose one; see alt-sold-listings for per-grade sold prices on specific listings.",
+        "operationId": "alt-asset",
+        "parameters": [
+          {
+            "description": "The card design's asset id, from a Search/SoldListings/CardSearch result's asset_id field",
+            "in": "query",
+            "name": "asset_id",
+            "required": true,
+            "type": "string",
+            "x-example": "c3156728-e7eb-11ea-a6f0-02d4568f26ba"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.assetResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one card design's population report and recent sales",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/auctions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Alt's own currently live auctions -- the same pool shown on alt.xyz/browse's \"Auctions\" tab filtered to the Alt source. Unlike alt-search, this never returns another source auction house's listings or Alt's own fixed-price items. See alt-categories for the accepted category/grading_company/sort values.",
+        "operationId": "alt-auctions",
+        "parameters": [
+          {
+            "description": "Free-text search across item name, subject, brand, and variety. Omit or pass * to browse every current Alt auction.",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "michael jordan"
+          },
+          {
+            "description": "Comma-separated card category filter",
+            "enum": [
+              "BASEBALL_CARDS",
+              "POKEMON_CARDS",
+              "FOOTBALL_CARDS",
+              "BASKETBALL_CARDS",
+              "POP-CULTURE_CARDS",
+              "HOCKEY_CARDS",
+              "SOCCER_CARDS",
+              "ONE_PIECE_CARDS",
+              "OTHER_CARDS",
+              "TCG_CARDS",
+              "COMBAT_SPORTS_CARDS",
+              "RACING_CARDS",
+              "MAGIC_CARDS",
+              "YUGIOH_CARDS",
+              "GOLF_CARDS",
+              "TENNIS_CARDS"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated grading company filter",
+            "enum": [
+              "PSA",
+              "CGC",
+              "BGS",
+              "CSG",
+              "SGC",
+              "PSA/DNA",
+              "BVG",
+              "BCCG",
+              "Factory Sealed",
+              "BAS",
+              "AUTHENTIC",
+              "TAG",
+              "RELABEL",
+              "RECASE",
+              "JSA/BVG",
+              "REVIEW",
+              "INTERNAL",
+              "NEW/",
+              "BULK",
+              "OTHERS",
+              "UNGRADED"
+            ],
+            "in": "query",
+            "name": "grading_company",
+            "type": "string"
+          },
+          {
+            "description": "Result order. Default recommended.",
+            "enum": [
+              "recommended",
+              "alt_value_desc",
+              "alt_value_asc",
+              "price_desc",
+              "price_asc",
+              "watched_desc",
+              "ending_soonest_asc",
+              "timestamp_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 24, max 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.auctionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Alt's own live 24/7 auctions",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/card-search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Alt's reference card-design catalog -- a canonical catalog of card designs (one entry per year/brand/subject/card-number/variety combination), separate from live listings or sales. Useful for finding a card design's asset_id (to feed into alt-asset for a population report and recent sales) without already having a live listing or sale that references it.",
+        "operationId": "alt-card-search",
+        "parameters": [
+          {
+            "description": "Free-text search across card name, subject, brand, and variety",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "michael jordan"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 24, max 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.cardSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Alt's reference card-design catalog",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every accepted value for alt-search/alt-auctions/alt-sold-listings' category, auction_house, grading_company, and listing_type params, plus the sort enum. category/auction_house/grading_company/listing_type are read live from Alt's own current search index on every call, not a fixed taxonomy -- so this endpoint self-corrects if Alt's aggregator adds a new source auction house, grading company, or category.",
+        "operationId": "alt-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Alt search filter values",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/listing": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One listing's full public detail -- title, description, price/bid state, grading info, and images -- across Alt's own native listings and its aggregated external listings. id and listing_type come from a prior alt-search/alt-auctions result, or from an alt-sold-listings result's listing_id and listing_type for a completed sale on Alt itself. Not every response field applies to every listing_type -- see the field-level notes in this endpoint's markdown doc.",
+        "operationId": "alt-listing",
+        "parameters": [
+          {
+            "description": "The listing's id, from a Search/Auctions result's id field, or a sold-listings result's listing_id for a completed sale on Alt itself",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "58e5a6a5-a7ad-417f-8cda-ceffb226928c"
+          },
+          {
+            "description": "The listing's listing_type from the same Search/Auctions result",
+            "enum": [
+              "AUCTION",
+              "FIXED_PRICE",
+              "EXTERNAL_AUCTION",
+              "EXTERNAL_FIXED_PRICE"
+            ],
+            "in": "query",
+            "name": "listing_type",
+            "required": true,
+            "type": "string",
+            "x-example": "AUCTION"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Alt listing's full public detail",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/market-trends": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Alt's own category-level price-trend index -- the same data alt.xyz's \"Market Trends\" page shows: a weekly/monthly/90-day change and a current index value per card category, built from Alt's own sold/valuation data.",
+        "operationId": "alt-market-trends",
+        "parameters": [
+          {
+            "description": "Optional exact category filter -- must match one of the categories present in the live response (a subset of alt-categories' category list; Alt only publishes a trend index for its own tracked sports categories). Omit to get every tracked category.",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "BASKETBALL_CARDS"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.marketTrendsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Alt's card-market price-trend index",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Alt's universal aggregator index -- live auction and fixed-price listings from Alt itself and every other source auction house its search carries (eBay, Fanatics Collect, Pristine Auction, Goldin, CardHobby, Memory Lane) -- by free-text query, category, source auction house, grading company, and listing type, in a caller-selected sort order. Only currently-live listings are returned; see alt-sold-listings for completed sales. See alt-categories for the accepted category/auction_house/grading_company/listing_type/sort values.",
+        "operationId": "alt-search",
+        "parameters": [
+          {
+            "description": "Free-text search across item name, subject, brand, and variety. Omit or pass * to browse everything.",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "michael jordan"
+          },
+          {
+            "description": "Comma-separated card category filter",
+            "enum": [
+              "BASEBALL_CARDS",
+              "POKEMON_CARDS",
+              "FOOTBALL_CARDS",
+              "BASKETBALL_CARDS",
+              "POP-CULTURE_CARDS",
+              "HOCKEY_CARDS",
+              "SOCCER_CARDS",
+              "ONE_PIECE_CARDS",
+              "OTHER_CARDS",
+              "TCG_CARDS",
+              "COMBAT_SPORTS_CARDS",
+              "RACING_CARDS",
+              "MAGIC_CARDS",
+              "YUGIOH_CARDS",
+              "GOLF_CARDS",
+              "TENNIS_CARDS"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated source auction house filter",
+            "enum": [
+              "eBay",
+              "Fanatics Collect",
+              "Alt",
+              "Pristine Auction",
+              "Goldin",
+              "CardHobby",
+              "Memory Lane"
+            ],
+            "in": "query",
+            "name": "auction_house",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated grading company filter",
+            "enum": [
+              "PSA",
+              "CGC",
+              "BGS",
+              "CSG",
+              "SGC",
+              "PSA/DNA",
+              "BVG",
+              "BCCG",
+              "Factory Sealed",
+              "BAS",
+              "AUTHENTIC",
+              "TAG",
+              "RELABEL",
+              "RECASE",
+              "JSA/BVG",
+              "REVIEW",
+              "INTERNAL",
+              "NEW/",
+              "BULK",
+              "OTHERS",
+              "UNGRADED"
+            ],
+            "in": "query",
+            "name": "grading_company",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated listing type filter. Omit to search auctions and fixed-price listings from every source together.",
+            "enum": [
+              "AUCTION",
+              "FIXED_PRICE",
+              "EXTERNAL_AUCTION",
+              "EXTERNAL_FIXED_PRICE"
+            ],
+            "in": "query",
+            "name": "listing_type",
+            "type": "string"
+          },
+          {
+            "description": "Result order. Default recommended.",
+            "enum": [
+              "recommended",
+              "alt_value_desc",
+              "alt_value_asc",
+              "price_desc",
+              "price_asc",
+              "watched_desc",
+              "ending_soonest_asc",
+              "timestamp_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 24, max 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Alt's aggregated card marketplace",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/sold-listings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Alt's global archive of completed card sales, aggregated across every source auction house its search carries -- the \"market data\" side of Alt's card-investment-marketplace positioning. This is a separate index from alt-search/alt-auctions, scoped to a rolling 90-day window, not a filtered view of live listings. Filter by sold date (sold_from, sold_to), by when Alt added the sale to its index (added_from, added_to), by listing type, grade, subject, brand, card number, year, price, population and the serial, print-run and rookie flags; order with sort (sold date, added time, price, population or year, either direction); up to 250 rows per page. To read only new sales, pass the largest added_at you already hold as added_from with sort=added_asc and de-duplicate on id. Pass auction_house=Alt to see only Alt's own completed sales. Each of Alt's own sales carries listing_id and listing_type -- pass both to alt-listing to get that item's certificate number -- and its url is the alt.xyz item page; a sale aggregated from another auction house carries that source site's own url instead. See alt-categories for the accepted category/auction_house/grading_company values.",
+        "operationId": "alt-sold-listings",
+        "parameters": [
+          {
+            "description": "Free-text search across item name, subject, brand, and variety. Omit or pass * to browse the most recent sales.",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "michael jordan"
+          },
+          {
+            "description": "Comma-separated card category filter",
+            "enum": [
+              "BASEBALL_CARDS",
+              "POKEMON_CARDS",
+              "FOOTBALL_CARDS",
+              "BASKETBALL_CARDS",
+              "POP-CULTURE_CARDS",
+              "HOCKEY_CARDS",
+              "SOCCER_CARDS",
+              "ONE_PIECE_CARDS",
+              "OTHER_CARDS",
+              "TCG_CARDS",
+              "COMBAT_SPORTS_CARDS",
+              "RACING_CARDS",
+              "MAGIC_CARDS",
+              "YUGIOH_CARDS",
+              "GOLF_CARDS",
+              "TENNIS_CARDS"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated source auction house filter. Pass Alt to see only Alt's own completed auctions.",
+            "enum": [
+              "eBay",
+              "Fanatics Collect",
+              "Alt",
+              "Pristine Auction",
+              "Goldin",
+              "CardHobby",
+              "Memory Lane"
+            ],
+            "in": "query",
+            "name": "auction_house",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated grading company filter",
+            "enum": [
+              "PSA",
+              "CGC",
+              "BGS",
+              "CSG",
+              "SGC",
+              "PSA/DNA",
+              "BVG",
+              "BCCG",
+              "Factory Sealed",
+              "BAS",
+              "AUTHENTIC",
+              "TAG",
+              "RELABEL",
+              "RECASE",
+              "JSA/BVG",
+              "REVIEW",
+              "INTERNAL",
+              "NEW/",
+              "BULK",
+              "OTHERS",
+              "UNGRADED"
+            ],
+            "in": "query",
+            "name": "grading_company",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated listing type filter. AUCTION and FIXED_PRICE are Alt's own sales; EXTERNAL_AUCTION and EXTERNAL_FIXED_PRICE are aggregated from other houses.",
+            "enum": [
+              "AUCTION",
+              "FIXED_PRICE",
+              "EXTERNAL_AUCTION",
+              "EXTERNAL_FIXED_PRICE"
+            ],
+            "in": "query",
+            "name": "listing_type",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated grade filter. Combine with grading_company to pin a grade such as PSA 10.",
+            "enum": [
+              "1",
+              "1.5",
+              "2",
+              "2.5",
+              "3",
+              "3.5",
+              "4",
+              "4.5",
+              "5",
+              "5.5",
+              "6",
+              "6.5",
+              "7",
+              "7.5",
+              "8",
+              "8.5",
+              "9",
+              "9.5",
+              "10",
+              "Auth",
+              "PRI",
+              "BL"
+            ],
+            "in": "query",
+            "name": "grade",
+            "type": "string"
+          },
+          {
+            "description": "Exact match on the card's subject (player or character name), case-insensitive",
+            "in": "query",
+            "name": "subject",
+            "type": "string",
+            "x-example": "Michael Jordan"
+          },
+          {
+            "description": "Exact match on the card's brand (set name), case-insensitive",
+            "in": "query",
+            "name": "brand",
+            "type": "string",
+            "x-example": "Pokemon Base Set"
+          },
+          {
+            "description": "Exact match on the card number within its set, case-insensitive",
+            "in": "query",
+            "name": "card_number",
+            "type": "string",
+            "x-example": "GG35"
+          },
+          {
+            "description": "Only sales on or after this UTC date, YYYY-MM-DD. The index is a rolling 90-day window, so earlier dates return nothing.",
+            "in": "query",
+            "name": "sold_from",
+            "type": "string",
+            "x-example": "2026-11-01"
+          },
+          {
+            "description": "Only sales on or before this UTC date, YYYY-MM-DD",
+            "in": "query",
+            "name": "sold_to",
+            "type": "string",
+            "x-example": "2026-11-03"
+          },
+          {
+            "description": "Only sales Alt added to its index at or after this time, RFC 3339 or Unix seconds. Pass the largest added_at you already hold and de-duplicate on id to read only what is new.",
+            "in": "query",
+            "name": "added_from",
+            "type": "string",
+            "x-example": "2026-11-04T00:00:00Z"
+          },
+          {
+            "description": "Only sales Alt added to its index at or before this time, RFC 3339 or Unix seconds",
+            "in": "query",
+            "name": "added_to",
+            "type": "string",
+            "x-example": "2026-11-04T12:00:00Z"
+          },
+          {
+            "description": "Minimum card year, inclusive. Cards with an unknown year are never matched by a year filter.",
+            "in": "query",
+            "name": "year_min",
+            "type": "integer",
+            "x-example": 2020
+          },
+          {
+            "description": "Maximum card year, inclusive. Cards with an unknown year are never matched by a year filter.",
+            "in": "query",
+            "name": "year_max",
+            "type": "integer",
+            "x-example": 2023
+          },
+          {
+            "description": "Minimum sale price in US dollars, inclusive",
+            "in": "query",
+            "name": "price_min",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Maximum sale price in US dollars, inclusive",
+            "in": "query",
+            "name": "price_max",
+            "type": "number",
+            "x-example": 5000
+          },
+          {
+            "description": "Minimum grading population, inclusive. Cards with an unknown population are never matched by a pop filter.",
+            "in": "query",
+            "name": "pop_min",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Maximum grading population, inclusive, for example 10 for low-pop cards. Cards with an unknown population are never matched. 0 or omitted means no maximum.",
+            "in": "query",
+            "name": "pop_max",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Serial-numbered cards (true) or cards without a serial number (false)",
+            "in": "query",
+            "name": "has_serial",
+            "type": "boolean"
+          },
+          {
+            "description": "Cards with a stated print run (true) or without one (false)",
+            "in": "query",
+            "name": "has_print_run",
+            "type": "boolean"
+          },
+          {
+            "description": "Rookie-year cards (true) or other cards (false)",
+            "in": "query",
+            "name": "rookie_year_card",
+            "type": "boolean"
+          },
+          {
+            "description": "Result order. Default recommended is Alt's relevance order. An explicit sort replaces text relevance. year_asc and pop_asc list unknown values (0) first.",
+            "enum": [
+              "recommended",
+              "sold_date_desc",
+              "sold_date_asc",
+              "added_desc",
+              "added_asc",
+              "price_desc",
+              "price_asc",
+              "pop_desc",
+              "pop_asc",
+              "year_desc",
+              "year_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 24, max 250",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.soldListingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Alt's completed sales archive",
+        "tags": [
+          "alt"
+        ]
+      }
+    },
+    "/alt/top-movers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Alt's biggest price-index movers -- either a cross-subject leaderboard (optionally scoped to one category) or, when subject is set, that one player/character's own trend broken out per category it appears in. category is not strictly validated against alt-categories' list -- this trend index's own category set is broader (e.g. it includes MULTI-SPORT_CARDS).",
+        "operationId": "alt-top-movers",
+        "parameters": [
+          {
+            "description": "Optional category filter for the leaderboard. Ignored when subject is set. Omit to rank movers across every category.",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "BASKETBALL_CARDS"
+          },
+          {
+            "description": "Optional exact player/subject name. Returns that subject's own trend per category instead of a leaderboard, and category is ignored.",
+            "in": "query",
+            "name": "subject",
+            "type": "string",
+            "x-example": "Michael Jordan"
+          },
+          {
+            "description": "Max results, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/alt.topMoversResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Alt's biggest card-market price movers",
+        "tags": [
+          "alt"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "alt"
+    }
+  ]
+}
