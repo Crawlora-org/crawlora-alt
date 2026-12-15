@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/alt",
+  "description": "PHP client for Crawlora's hosted Alt API. Access trading card and auction search, listings, sales history, market trends, and top movers.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "alt",
+    "alt-api",
+    "alt-scraper",
+    "alt-data",
+    "alt-listings",
+    "alt-sales-history",
+    "alt-market-trends",
+    "alt-top-movers"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Alt\\": "src/Crawlora/Alt/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Alt\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=alt-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-alt",
+    "docs": "https://github.com/Crawlora-org/crawlora-alt/blob/main/php/README.md"
+  }
+}
